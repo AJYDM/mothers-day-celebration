@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>母亲节快乐</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffe4ec, #fff5f8, #ffd1dc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    .container {
+        position: relative;
+        width: 330px;
+        height: 330px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .text-box {
+        position: absolute;
+        z-index: 10;
+        text-align: center;
+        color: #d6336c;
+        background: rgba(255, 255, 255, 0.68);
+        padding: 28px 22px;
+        border-radius: 24px;
+        box-shadow: 0 0 25px rgba(255, 105, 180, 0.35);
+        animation: glow 2s infinite alternate;
+    }
+
+    .text-box h1 {
+        font-size: 28px;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+    }
+
+    .text-box p {
+        font-size: 19px;
+        line-height: 1.8;
+        font-weight: bold;
+    }
+
+    .heart {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        background: #ff4d88;
+        transform: rotate(45deg);
+        animation: blink 1.2s infinite ease-in-out, float 3s infinite ease-in-out;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        background: #ff4d88;
+        border-radius: 50%;
+    }
+
+    .heart::before {
+        left: -11px;
+        top: 0;
+    }
+
+    .heart::after {
+        top: -11px;
+        left: 0;
+    }
+
+    @keyframes blink {
+        0%, 100% {
+            opacity: 1;
+            filter: drop-shadow(0 0 8px #ff5c9d);
+        }
+        50% {
+            opacity: 0.35;
+            filter: drop-shadow(0 0 18px #ff1493);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: rotate(45deg) scale(1);
+        }
+        50% {
+            transform: rotate(45deg) scale(1.25);
+        }
+    }
+
+    @keyframes glow {
+        from {
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.35);
+        }
+        to {
+            box-shadow: 0 0 42px rgba(255, 20, 147, 0.68);
+        }
+    }
+
+    .flower {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 28px;
+        animation: flowerMove 2s infinite alternate;
+        white-space: nowrap;
+    }
+
+    @keyframes flowerMove {
+        from {
+            transform: translateX(-50%) translateY(0);
+        }
+        to {
+            transform: translateX(-50%) translateY(-10px);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="text-box">
+        <h1>祝母亲节日快乐！</h1>
+        <p>身体健康</p>
+        <p>万事如意</p>
+        <p>心想事成！</p>
+    </div>
+</div>
+
+<div class="flower">🌷 🌸 🌹 🌺 🌷</div>
+
+<script>
+    const container = document.querySelector('.container');
+    const count = 28;
+    const radius = 150;
+
+    for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+
+        const angle = (i / count) * Math.PI * 2;
+        const x = Math.cos(angle) * radius + 165;
+        const y = Math.sin(angle) * radius + 165;
+
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.animationDelay = (i * 0.12) + 's';
+
+        container.appendChild(heart);
+    }
+
+    setInterval(() => {
+        document.body.style.background = 
+            `linear-gradient(135deg, 
+            hsl(${330 + Math.random() * 20}, 100%, 92%), 
+            #fff5f8, 
+            hsl(${340 + Math.random() * 20}, 100%, 88%))`;
+    }, 1500);
+</script>
+
+</body>
+</html>
